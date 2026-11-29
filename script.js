@@ -7,8 +7,18 @@
     if (img.complete && img.naturalWidth > 0) img.classList.add('loaded');
   }
 
-  // фото с дипломом: pic6-pick8 собираются в WEBP и подставляются в «За кадром»
+  // фото с дипломом: pic6-pic8 собираются в WEBP и подставляются в «За кадром»
   var cp = document.getElementById('camp-photo');
+  if (!cp) {
+    var cg = document.querySelector('.camp-grid');
+    if (cg) {
+      var d = document.createElement('div');
+      d.className = 'camp-photo';
+      d.innerHTML = '<img id="camp-photo" alt="Анна с дипломом на площадке ОмГПУ, конкурс «Мы создаём будущее»"><span>ОмГПУ · «Мы создаём будущее»</span>';
+      cg.appendChild(d);
+      cp = document.getElementById('camp-photo');
+    }
+  }
   if (cp) {
     var pl = 0;
     ['pic6.js', 'pic7.js', 'pic8.js'].forEach(function (f) {
