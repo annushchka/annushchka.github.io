@@ -9,8 +9,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.star{animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:.9}}
+.flame{transform-origin:center bottom;animation:flick 1.1s ease-in-out infinite alternate}
+.flame.f2{animation-duration:.7s;animation-delay:.2s}
+.flame.f3{animation-duration:.9s;animation-delay:.5s}
+@keyframes flick{from{transform:scaleY(.9) skewX(-3deg)}to{transform:scaleY(1.1) skewX(3deg)}}
+.pulse{transform-origin:center;animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:.95}}
+</style>
 </head>
 <body>
+
+<div id="progress"></div>
 
 <nav id="nav">
   <div class="nav-inner">
@@ -32,9 +44,16 @@
       <div class="kicker reveal">Омск · Менеджмент · 4 курс</div>
       <h1 class="reveal d1">Пишу <em>убедительно</em>, веду <em>чётко</em>, считаю на Python</h1>
       <p class="lead reveal d2">Анна Борщева. Дважды стипендиат Правительства РФ, председатель студсовета вуза, автор первой степени за научную статью. Тексты, которые публикуются и продают. Команды, которые не подводят.</p>
+      <svg class="ornament reveal d2" width="220" height="22" viewBox="0 0 220 22" fill="none" stroke="#c9a86a" stroke-width="1.2">
+        <line x1="0" y1="11" x2="30" y2="11" opacity=".5"/><line x1="190" y1="11" x2="220" y2="11" opacity=".5"/>
+        <path d="M40 11l9-8 9 8-9 8z"/><path d="M58 11l6-5 6 5-6 5z" opacity=".6"/>
+        <circle cx="76" cy="11" r="2"/><path d="M86 11l9-8 9 8-9 8z"/>
+        <path d="M104 11l6-5 6 5-6 5z" opacity=".6"/><circle cx="122" cy="11" r="2"/>
+        <path d="M132 11l9-8 9 8-9 8z"/><path d="M150 11l6-5 6 5-6 5z" opacity=".6"/><circle cx="168" cy="11" r="2"/>
+      </svg>
       <div class="actions reveal d3">
         <a class="btn solid" href="#contacts">Написать мне</a>
-        <a class="btn line" href="#awards">Достижения</a>
+        <a class="btn line" href="#camp">За кадром</a>
       </div>
     </div>
     <div class="photo-frame reveal d2">
@@ -46,10 +65,10 @@
 
 <div class="strip reveal">
   <div class="wrap strip-inner">
-    <div class="strip-item"><b>2</b><span>стипендии Правительства РФ</span></div>
-    <div class="strip-item"><b>1 место</b><span>«Родное слово», международный конкурс</span></div>
-    <div class="strip-item"><b>3 года</b><span>руководства командами</span></div>
-    <div class="strip-item"><b>20</b><span>работ в портфолио</span></div>
+    <div class="strip-item"><b data-target="2">0</b><span>стипендии Правительства РФ</span></div>
+    <div class="strip-item"><b><span data-target="1">0</span> место</b><span>«Родное слово», международный конкурс</span></div>
+    <div class="strip-item"><b data-target="3">0</b><span>года руководства командами</span></div>
+    <div class="strip-item"><b data-target="20">0</b><span>работ в портфолио</span></div>
   </div>
 </div>
 
@@ -77,12 +96,7 @@
   <div class="wrap">
     <div class="sec-label reveal">Направления</div>
     <h2 class="reveal">Что я делаю <em>и для чего</em></h2>
-    <div class="cards">
-      <div class="card reveal"><div class="num">01</div><h3>Тексты под задачу</h3><p>Научные статьи, коммерческие предложения, посты для соцсетей, стихи на заказ. Умею писать по-разному: для комиссии в вузе и для клиента в мессенджере — два разных текста.</p></div>
-      <div class="card reveal d1"><div class="num">02</div><h3>Организация процессов</h3><p>Староста, председатель студсовета, старший воспитатель. Найм, обучение, документооборот, отчётность. Привыкла, что за договорённостями следуют действия.</p></div>
-      <div class="card reveal d2"><div class="num">03</div><h3>Клиентский сервис</h3><p>CRM, деловая переписка на русском и английском, ведение клиентов в стоматологии и ветклинике. Слышу человека и довожу вопрос до решения.</p></div>
-      <div class="card reveal d3"><div class="num">04</div><h3>Код и данные</h3><p>Python и HTML — продвинутый уровень по тестам hh (2026), C#, API. Пишу код тогда, когда задача того требует, и довожу до работающего результата.</p></div>
-    </div>
+    <div class="cards" id="cards"></div>
   </div>
 </section>
 
@@ -90,15 +104,7 @@
   <div class="wrap">
     <div class="sec-label reveal">Награды</div>
     <h2 class="reveal">Признание <em>в цифрах и степенях</em></h2>
-    <div class="awards">
-      <div class="award reveal"><div class="year">2026</div><div class="body"><b>Стипендия Правительства РФ</b><small>второй год подряд</small></div></div>
-      <div class="award reveal d1"><div class="year">2026</div><div class="body"><b>«Лучшая научная статья», 1 степень</b><small>научная работа</small></div></div>
-      <div class="award reveal d2"><div class="year">2025</div><div class="body"><b>Стипендия Правительства РФ</b><small>первое получение</small></div></div>
-      <div class="award reveal d3"><div class="year">2025</div><div class="body"><b>1 место — «Родное слово»</b><small>международный конкурс, номинация «Стихи»</small></div></div>
-      <div class="award reveal"><div class="year">2025</div><div class="body"><b>«Лучший вожатый», 3 степени</b><small>Омск</small></div></div>
-      <div class="award reveal d1"><div class="year">—</div><div class="body"><b>«Инновационная идея исследователя», 2 и 3 степени</b></div></div>
-      <div class="award reveal d2"><div class="year">—</div><div class="body"><b>Призёр Всероссийской студенческой олимпиады</b></div></div>
-    </div>
+    <div class="awards" id="awards-list"></div>
   </div>
 </section>
 
@@ -106,11 +112,58 @@
   <div class="wrap">
     <div class="sec-label reveal">Опыт</div>
     <h2 class="reveal">Где я работала <em>и что это дало</em></h2>
-    <div class="timeline">
-      <div class="job reveal"><div class="period">2026</div><h3>Администратор — ветклиника «Биота»</h3><p>Приём клиентов, расписания, коммуникация между владельцами животных и врачами. Работать быстро и спокойно в потоке людей.</p></div>
-      <div class="job reveal d1"><div class="period">2025 — 2026</div><h3>Менеджер по работе с клиентами — стоматология «Жемчужный слон»</h3><p>CRM, коммерческие предложения, деловая переписка, в том числе на иностранном языке. Найм и обучение персонала с нуля.</p></div>
-      <div class="job reveal d2"><div class="period">2024 — 2026</div><h3>Старший воспитатель — ЗДОЛ «Берёзка»</h3><p>Управление командой младших воспитателей, документооборот, отчётность. И, конечно, буффонады, орлятские круги и вечера у костра: лагерь — это три смены жизни, а не строчка в трудовой.</p></div>
-      <div class="job reveal d3"><div class="period">Параллельно</div><h3>Староста группы · председатель студсовета</h3><p>Организация учёбы и вузовских событий для сотен студентов. Договорённости, графики, ответственность за людей.</p></div>
+    <div class="timeline" id="jobs-list"></div>
+  </div>
+</section>
+
+<section id="camp" class="camp">
+  <div class="wrap">
+    <div class="sec-label reveal">За кадром</div>
+    <h2 class="reveal">Три смены <em>жизни</em></h2>
+    <svg class="camp-scene reveal" viewBox="0 0 860 300" role="img" aria-label="Вечерний лагерь у костра">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a0e1a"/><stop offset="1" stop-color="#141b2e"/>
+        </linearGradient>
+        <radialGradient id="fireglow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#ffb35c" stop-opacity=".85"/>
+          <stop offset=".5" stop-color="#c9722e" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#c9722e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="860" height="300" fill="url(#sky)"/>
+      <circle class="star" cx="80" cy="46" r="1.6" fill="#fff"/>
+      <circle class="star" cx="170" cy="24" r="1.2" fill="#fff" style="animation-delay:.6s"/>
+      <circle class="star" cx="300" cy="60" r="1.4" fill="#fff" style="animation-delay:1.1s"/>
+      <circle class="star" cx="440" cy="30" r="1.2" fill="#fff" style="animation-delay:.3s"/>
+      <circle class="star" cx="560" cy="52" r="1.6" fill="#fff" style="animation-delay:1.5s"/>
+      <circle class="star" cx="690" cy="26" r="1.2" fill="#fff" style="animation-delay:.9s"/>
+      <circle class="star" cy="66" cx="790" r="1.4" fill="#fff" style="animation-delay:1.9s"/>
+      <circle class="star" cx="730" cy="90" r="1.1" fill="#fff" style="animation-delay:.2s"/>
+      <circle class="star" cx="120" cy="96" r="1.1" fill="#fff" style="animation-delay:1.3s"/>
+      <path d="M0 232 L70 180 130 224 210 160 290 226 370 176 450 224 540 168 620 224 700 180 780 228 860 186 V300 H0 Z" fill="#0d1117"/>
+      <path d="M0 260 L90 228 180 258 280 224 380 258 480 226 580 258 690 228 790 258 860 236 V300 H0 Z" fill="#0a0d12"/>
+      <path d="M640 214 l38-30 38 30 -10 4 h-56 z" fill="#10151f"/>
+      <path d="M648 222 h44 M652 218 h36" stroke="#1c2333" stroke-width="3" stroke-linecap="round"/>
+      <circle class="pulse" cx="300" cy="238" r="64" fill="url(#fireglow)"/>
+      <path class="flame" d="M294 244c-4-10 2-16 6-22 1 6 4 7 4 12 0-4 2-6 3-9 2 5 5 9 2 19z" fill="#e8913f"/>
+      <path class="flame f2" d="M297 244c-2-7 1-11 4-15 1 4 2 5 2 8 1-3 1-4 2-6 2 4 3 7 1 13z" fill="#ffce7a"/>
+      <path class="flame f3" d="M291 246c-3-6 0-9 3-13 0 3 2 4 2 6 0-2 1-3 2-5 1 3 3 6 1 12z" fill="#c9722e"/>
+      <rect x="286" y="246" width="28" height="5" rx="2" fill="#1c2333"/>
+      <g fill="#060a10">
+        <circle cx="248" cy="212" r="6"/><path d="M240 252c0-14 3-22 8-22s8 8 8 22z"/>
+        <circle cx="352" cy="216" r="6"/><path d="M344 254c0-14 3-22 8-22s8 8 8 22z"/>
+        <circle cx="392" cy="220" r="5"/><path d="M385 254c0-12 3-18 7-18s7 6 7 18z"/>
+      </g>
+      <rect x="222" y="252" width="80" height="6" rx="3" fill="#141a26"/>
+      <rect x="334" y="256" width="76" height="6" rx="3" fill="#141a26"/>
+    </svg>
+    <div class="camp-grid">
+      <div class="reveal" id="accs"></div>
+      <div class="reveal d1">
+        <p class="camp-note"><b>ЗДОЛ «Берёзка»</b>, Москаленский район — место, где я выросла как руководитель. Три года: от вожатого до старшего воспитателя, три смены в год, сотни детей и десятки вечеров, которые остаются в памяти дольше любых отчётов.</p>
+        <p class="camp-note">Именно там я поняла: организовать людей можно только тогда, когда они тебе доверяют. Доверие зарабатывается у костра и на репетициях, а работает потом на любом рабочем месте.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -119,11 +172,7 @@
   <div class="wrap">
     <div class="sec-label reveal">Навыки</div>
     <h2 class="reveal">Инструменты, <em>с которыми я работаю</em></h2>
-    <div class="chips reveal d1">
-      <span class="chip gold">Python</span><span class="chip gold">HTML</span><span class="chip">C#</span><span class="chip">API</span>
-      <span class="chip">CRM</span><span class="chip gold">Копирайтинг</span><span class="chip">SMM</span><span class="chip">Научные тексты</span>
-      <span class="chip">Коммерческие предложения</span><span class="chip">Управление командой</span><span class="chip">Английский B2</span><span class="chip">Китайский A1</span>
-    </div>
+    <div class="chips reveal d1" id="chips"></div>
     <div style="height:64px"></div>
     <div class="quote reveal">
       <p>«Страна — это не география, а то, чем ты живёшь изнутри. Поэтому я учу китайский, пишу про казачество и пою народные песни: хочу работать на стыке культур».</p>
@@ -152,10 +201,13 @@
   </div>
 </footer>
 
+<button id="totop" aria-label="Наверх">↑</button>
+
 <script src="photo1.js"></script>
 <script src="photo2.js"></script>
 <script src="photo3.js"></script>
 <script src="photo4.js"></script>
+<script src="content.js"></script>
 <script src="script.js"></script>
 
 </body>
