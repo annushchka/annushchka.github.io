@@ -7,6 +7,23 @@
     if (img.complete && img.naturalWidth > 0) img.classList.add('loaded');
   }
 
+  // фото с дипломом: pic6-pick8 собираются в WEBP и подставляются в «За кадром»
+  var cp = document.getElementById('camp-photo');
+  if (cp) {
+    var pl = 0;
+    ['pic6.js', 'pic7.js', 'pic8.js'].forEach(function (f) {
+      var s = document.createElement('script');
+      s.src = f;
+      s.onload = function () {
+        if (++pl === 3 && window.IP && IP.cam2) {
+          cp.src = 'data:image/webp;base64,' + IP.cam2;
+          cp.onload = function () { cp.classList.add('loaded'); };
+        }
+      };
+      document.head.appendChild(s);
+    });
+  }
+
   var nav = document.getElementById('nav');
   var progress = document.getElementById('progress');
   var totop = document.getElementById('totop');
