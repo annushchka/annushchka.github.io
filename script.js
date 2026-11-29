@@ -129,4 +129,9 @@
       if (!wasOpen) item.classList.add('open');
     });
   });
+
+  // мини-игра подгружается после инициализации страницы
+  var qs = document.createElement('script');
+  qs.src = 'quiz.js';
+  document.head.appendChild(qs);
 })();
