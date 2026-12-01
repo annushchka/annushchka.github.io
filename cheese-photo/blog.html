@@ -7,36 +7,45 @@
 <meta name="description" content="Черновик статьи для блога франшизы Cheese Photo: Михаил Мингазов открыл третий салон в ТЦ iMall, Пермь.">
 <style>
 *{box-sizing:border-box}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0;background:#fffdf7;color:#26221b;line-height:1.7}
-.wrap{max-width:680px;margin:0 auto;padding:0 20px}
-.demo{background:#221d14;color:#e8a413;font-size:12px;padding:8px 0;text-align:center}
-.head{padding:36px 0 20px}
-.kicker{color:#8a6d1f;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
-h1{font-size:30px;line-height:1.25;margin:0 0 10px}
-.meta{color:#8a6d1f;font-size:13.5px;margin:0 0 18px}
-p{margin:0 0 16px;font-size:16px}
-p.big{font-size:17.5px}
-.quote{background:#fff;border-left:4px solid #e8a413;border-radius:8px;padding:14px 18px;font-size:15.5px;margin:0 0 16px}
-.num{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:0 0 20px}
+:root{--ink:#241f16;--cream:#fbf6ea;--amber:#e8a413;--amber-d:#8a6d1f;--line:#eadfbe;--paper:#fffdf6}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0;background:var(--cream);color:var(--ink);line-height:1.72}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px}
+.demo{background:#241f16;color:#e8a413;font-size:11.5px;letter-spacing:.04em;padding:9px 16px;text-align:center}
+.hero{position:relative;min-height:380px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:linear-gradient(135deg,#2b2317,#4a3a1c 60%,#8a6d1f 130%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,8,.15),rgba(20,16,8,.85))}
+.hero .wrap{position:relative;z-index:2;padding:150px 22px 44px;max-width:680px}
+.kicker{color:var(--amber);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 10px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4.6vw,40px);line-height:1.18;margin:0 0 10px}
+.meta{color:#e3d9c2;font-size:13.5px;margin:0}
+article{padding:34px 0 10px}
+article p{margin:0 0 18px;font-size:16.5px}
+article p.big{font-size:18.5px}
+.quote{background:var(--paper);border-left:4px solid var(--amber);border-radius:10px;padding:16px 20px;font-size:15.5px;margin:0 0 18px;box-shadow:0 1px 2px rgba(36,31,22,.05)}
+.num{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:0 0 22px}
 @media(max-width:560px){.num{grid-template-columns:1fr}}
-.num div{background:#f8f1dc;border-radius:12px;padding:14px 16px}
-.num b{display:block;font-size:22px;color:#8a6d1f}
+.num div{background:#f8f1dc;border-radius:14px;padding:16px 18px}
+.num b{display:block;font-family:Georgia,serif;font-size:26px;color:var(--amber-d)}
 .num span{font-size:12.5px;color:#5c523c}
-h2{font-size:21px;margin:28px 0 12px}
-footer{padding:24px 0 40px}
-.src{font-size:12px;color:#9a8f7c;padding:18px 0}
+h2{font-family:Georgia,serif;font-size:23px;margin:30px 0 12px}
+footer{padding:26px 0 40px}
+.src{font-size:12px;color:#9a8f7c;padding:20px 0}
+.src a{color:var(--amber-d)}
 </style>
 </head>
 <body>
-<div class="demo">Черновик статьи для блога франшизы · кейс Анны Борщевой · не официальная публикация Cheese Photo</div>
+<div class="demo">Черновик статьи для блога франшизы · кейс Анны Борщевой · не официальная публикация Cheese Photo · иллюстрация — AI-генерация (YandexART)</div>
 
-<div class="wrap head">
-  <p class="kicker">Блог франшизы · отчёт об открытии</p>
-  <h1>Третий салон в Перми: почему партнёр открывает снова</h1>
-  <p class="meta">Кейс-статья для блога франшизы Cheese Photo · подготовлено Анной Борщевой · 01.12.2026</p>
-</div>
+<header class="hero">
+  <img src="https://yaart-web-alice-images.s3.yandex.net/2ec47464ed5711f19d5ac6ad1a9411a9:1" alt="Островок фотосалона в торговом центре" onerror="this.style.display='none'">
+  <div class="wrap">
+    <p class="kicker">Блог франшизы · отчёт об открытии</p>
+    <h1>Третий салон в Перми: почему партнёр открывает снова</h1>
+    <p class="meta">Кейс-статья для блога франшизы Cheese Photo · подготовлено Анной Борщевой · 01.12.2026</p>
+  </div>
+</header>
 
-<div class="wrap">
+<div class="wrap article">
   <p class="big">В Перми открылся третий фотосалон Cheese Photo. Хозяин — Михаил Мингазов, один из самых давних партнёров сети: он развивается вместе с Cheese Photo уже более 13 лет и знает этот бизнес так же хорошо, как сам основатель.</p>
   <p>Новый филиал расположен в крупном торговом центре iMall и выполнен в формате стильного островка. Не большое помещение с отдельным входом, а компактная точка на потоке людей — там, где покупатель идёт мимо, а не специально ищет салон.</p>
 
@@ -58,11 +67,11 @@ footer{padding:24px 0 40px}
   <h2>Кому подойдёт этот путь</h2>
   <p>История пермского партнёра отвечает на частый вопрос будущих франчайзи: «А что, если я не фотограф и никогда не был в этом бизнесе?» Около 80% партнёров сети приходили без опыта в фотографии. Разница между тем, кто открыл и закрыл, и тем, кто открыл третий салон, редко в опыте съёмки — чаще в том, насколько человек готов работать по проверенной модели и слушать команду, которая уже прошла этот путь десятки раз.</p>
   <p>Если рассматриваете открытие фотосалона, бесплатная книга основателя «Как открыть успешный фотосалон?» — честный первый шаг: там полный путь запуска, реальные цифры и ответы на вопросы, которые обычно задают на первой консультации.</p>
-
-  <footer>
-    <p class="src">Источники фактов: Дзен-канал франшизы Cheese Photo (публикация об открытии третьего салона в Перми, Михаил Мингазов, iMall), официальные страницы франшизы (topfranchise.ru, franshiza-cheesephoto.ru) — состояние на 01.12.2026. Формулировки статьи — авторские; для публикации в блоге потребуются реальные фотографии салона и короткое интервью с партнёром.</p>
-    <p class="src" style="margin-top:0"><a href="index.html" style="color:#8a6d1f">← Все кейсы</a> · <a href="https://annushchka.github.io/" style="color:#8a6d1f">Портфолио Анны Борщевой</a></p>
-  </footer>
 </div>
+
+<footer><div class="wrap">
+  <p class="src">Источники фактов: Дзен-канал франшизы Cheese Photo (публикация об открытии третьего салона в Перми, Михаил Мингазов, iMall), официальные страницы франшизы (topfranchise.ru, franshiza-cheesephoto.ru) — состояние на 01.12.2026. Формулировки статьи — авторские; для публикации в блоге потребуются реальные фотографии салона и короткое интервью с партнёром. Изображение — AI-генерация (YandexART), кейс-иллюстрация.</p>
+  <p class="src" style="margin-top:0"><a href="index.html">← Все кейсы</a> · <a href="https://annushchka.github.io/">Портфолио Анны Борщевой</a></p>
+</div></footer>
 </body>
 </html>
