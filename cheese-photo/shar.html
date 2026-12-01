@@ -5,45 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ёлочный шар с вашим фото — Cheese Photo</title>
 <meta name="description" content="Ёлочный шар с вашей фотографией внутри. От 590 ₽. Заберите готовый шар в ближайшем салоне Cheese Photo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#241f16;--cream:#fbf6ea;--amber:#e8a413;--amber-d:#8a6d1f;--line:#eadfbe;--paper:#fffdf6}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0;background:var(--cream);color:var(--ink);line-height:1.65}
+body{font-family:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:0;background:var(--cream);color:var(--ink);line-height:1.65}
 .wrap{max-width:880px;margin:0 auto;padding:0 22px}
 .demo{background:#241f16;color:#e8a413;font-size:11.5px;letter-spacing:.04em;padding:9px 16px;text-align:center}
-.hero{position:relative;min-height:60vh;display:flex;align-items:center;color:#fff;overflow:hidden;background:linear-gradient(135deg,#1d2b1a,#4a3a1c 70%,#8a6d1f 130%)}
+.hero{position:relative;min-height:62vh;display:flex;align-items:center;color:#fff;overflow:hidden;background:linear-gradient(135deg,#1d2b1a,#4a3a1c 70%,#8a6d1f 130%)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,7,.3),rgba(18,14,7,.82))}
 .hero .wrap{position:relative;z-index:2;padding:120px 22px 60px;max-width:880px}
-.kicker{color:var(--amber);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 10px}
-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,5.4vw,46px);line-height:1.15;margin:0 0 14px;max-width:640px}
-.lead{color:#efe6d2;font-size:17px;max-width:540px;margin:0 0 20px}
+.kicker{color:var(--amber);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 10px}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,5.4vw,48px);line-height:1.12;margin:0 0 14px;max-width:640px}
+.lead{color:#efe6d2;font-size:17.5px;max-width:540px;margin:0 0 20px}
 .price{display:inline-flex;align-items:baseline;gap:8px;background:var(--amber);border-radius:12px;padding:11px 18px;font-weight:800;font-size:19px;color:#221d14;margin-bottom:20px}
 .price small{font-weight:600;font-size:12px;opacity:.75}
 .btn{display:inline-block;background:#fffdf6;color:#241f16;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:12px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .btn:hover{background:var(--amber)}
-section{padding:34px 0;border-top:1px solid var(--line)}
-h2{font-family:Georgia,serif;font-size:24px;margin:0 0 14px}
-.note{font-size:15px;color:#5a5142}
-.cards{display:grid;gap:16px;grid-template-columns:1fr;margin-top:18px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(23px,3.4vw,28px);margin:0 0 8px}
+.note{font-size:15.5px;color:#5a5142;max-width:640px}
+.fig{margin:20px 0 6px;border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(36,31,22,.14);background:linear-gradient(135deg,#2b2317,#8a6d1f)}
+.fig img{display:block;width:100%;height:auto}
+.cap{font-size:12px;color:#9a8f7c;margin:10px 0 0}
+.cards{display:grid;gap:16px;grid-template-columns:1fr;margin-top:20px}
 @media(min-width:680px){.cards{grid-template-columns:1fr 1fr 1fr}}
 .var{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(36,31,22,.05)}
-.var .em{font-size:32px}
-.var h3{font-family:Georgia,serif;font-size:17px;margin:10px 0 6px}
+.var .n{color:var(--amber-d);font-weight:800;font-size:12px;letter-spacing:.08em}
+.var h3{font-family:'Playfair Display',Georgia,serif;font-size:17.5px;margin:8px 0 6px}
 .var p{font-size:13.5px;margin:0;color:#5a5142}
-.ways{counter-reset:w;padding:0;margin:18px 0 0;list-style:none}
+.ways{counter-reset:w;padding:0;margin:20px 0 0;list-style:none}
 .ways li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
 .ways li::before{counter-increment:w;content:counter(w);background:var(--amber);color:#221d14;font-weight:800;border-radius:50%;width:28px;height:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
 .ways b{display:block;font-size:15.5px;margin-bottom:2px}
 .ways span{font-size:13.5px;color:#5a5142}
-.quotes{display:grid;gap:14px;margin-top:16px}
+.quotes{display:grid;gap:14px;margin-top:18px}
 .quote{background:var(--paper);border-left:4px solid var(--amber);border-radius:10px;padding:14px 18px;font-size:14.5px;box-shadow:0 1px 2px rgba(36,31,22,.05)}
 .quote .who{color:var(--amber-d);font-size:12px;margin-top:8px}
 details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer;font-size:15.5px}
 details p{margin:10px 0 0;font-size:14px;color:#5a5142}
 .cta{background:#241f16;color:#fdf6e3;border-radius:20px;padding:34px 28px;text-align:center;margin-top:10px}
-.cta h2{color:#fff;font-family:Georgia,serif}
+.cta h2{color:#fff}
 .cta p{color:#d8cfbd;font-size:15px;margin:0 0 18px}
 .btn2{display:inline-block;background:var(--amber);color:#221d14;text-decoration:none;font-weight:800;padding:14px 30px;border-radius:12px;font-size:15px}
 .corp{border-top:1px dashed #4a4132;margin-top:18px;padding-top:16px;font-size:13.5px;color:#c9bfa8}
@@ -51,7 +57,7 @@ details p{margin:10px 0 0;font-size:14px;color:#5a5142}
 </style>
 </head>
 <body>
-<div class="demo">Рабочий макет страницы товара для чизфото.рф · кейс Анны Борщевой · не официальная страница Cheese Photo · иллюстрация — AI-генерация (YandexART)</div>
+<div class="demo">Рабочий макет страницы товара для чизфото.рф · кейс Анны Борщевой · не официальная страница Cheese Photo · иллюстрации — AI-генерация (YandexART)</div>
 
 <header class="hero">
   <img src="https://yaart-web-alice-images.s3.yandex.net/324ae79aed5711f180cdfe7d908c9910:1" alt="Ёлочный шар с фотографией на ветке" onerror="this.style.display='none'">
@@ -67,15 +73,20 @@ details p{margin:10px 0 0;font-size:14px;color:#5a5142}
 <div class="wrap"><section>
   <h2>Как это выглядит</h2>
   <p class="note">Фотография печатается на фотобумаге и помещается внутрь прозрачного шара. Изображение видно с двух сторон.</p>
+  <div class="fig"><img src="https://yaart-web-alice-images.s3.yandex.net/1f8ae984ed5811f1ada7a2d9c9abc235:1" alt="Три варианта шара с фото на столе" loading="lazy" onerror="this.closest('.fig').style.background='linear-gradient(135deg,#2b2317,#8a6d1f)';this.remove();this.closest('.fig').style.minHeight='160px'"></div>
+  <p class="cap">Иллюстрация кейса — в рабочей версии здесь будут реальные фотографии готовых шаров из салонов.</p>
   <div class="cards">
-    <div class="var"><div class="em">👨‍👩‍👧</div><h3>Одна фотография</h3><p>Самый тёплый вариант: семейный снимок, фото малыша или любимого человека — на обеих сторонах шара.</p></div>
-    <div class="var"><div class="em">✍️</div><h3>Фото и надпись</h3><p>С одной стороны снимок, с другой — «С Новым 2027 годом», имена или дата первого Нового года вместе.</p></div>
-    <div class="var"><div class="em">❄️</div><h3>С наполнителем</h3><p>На дно — искусственный снег или блёстки: фото под снегом выглядит как миниатюрный снежный шар.</p></div>
+    <div class="var"><span class="n">ВАРИАНТ 01</span><h3>Одна фотография</h3><p>Самый тёплый вариант: семейный снимок, фото малыша или любимого человека — на обеих сторонах шара.</p></div>
+    <div class="var"><span class="n">ВАРИАНТ 02</span><h3>Фото и надпись</h3><p>С одной стороны снимок, с другой — «С Новым 2027 годом», имена или дата первого Нового года вместе.</p></div>
+    <div class="var"><span class="n">ВАРИАНТ 03</span><h3>С наполнителем</h3><p>На дно — искусственный снег или блёстки: фото под снегом выглядит как миниатюрный снежный шар.</p></div>
   </div>
 </section>
 
 <section>
   <h2>Как передать фото</h2>
+  <p class="note">Три способа — выберите тот, что удобнее. Живой консультант на месте подскажет, какая фотография получится лучше.</p>
+  <div class="fig"><img src="https://yaart-web-alice-images.s3.yandex.net/230dc007ed5811f1b7452acb63040e90:1" alt="Клиент показывает фото консультанту фотосалона" loading="lazy" onerror="this.closest('.fig').style.background='linear-gradient(135deg,#2b2317,#8a6d1f)';this.remove();this.closest('.fig').style.minHeight='160px'"></div>
+  <p class="cap">Иллюстрация кейса — в рабочей версии здесь будет фото реального салона.</p>
   <ol class="ways">
     <li><div><b>Загрузить на сайте</b><span>Выбираете вариант, прикрепляете снимок к заказу. Система напомнит о минимальном размере файла.</span></div></li>
     <li><div><b>Отправить в мессенджер салона</b><span>Пришлите фото в чат вашего салона — консультант уточнит детали и добавит заказ.</span></div></li>
@@ -110,7 +121,7 @@ details p{margin:10px 0 0;font-size:14px;color:#5a5142}
   </div>
 </section>
 
-<p class="src">Данные кейса: прайс услуг чизфото.рф («Новогодние шары — фотосувениры от 590 руб.»), отзывы салонов сети на Яндекс.Картах, состояние на 01.12.2026. Цены и сроки салонов уточняются перед публикацией страницы. Изображение — AI-генерация (YandexART), кейс-иллюстрация.</p>
+<p class="src">Данные кейса: прайс услуг чизфото.рф («Новогодние шары — фотосувениры от 590 руб.»), отзывы салонов сети на Яндекс.Картах, состояние на 01.12.2026. Цены и сроки салонов уточняются перед публикацией страницы. Изображения — AI-генерация (YandexART), кейс-иллюстрации.</p>
 </div>
 </body>
 </html>
