@@ -96,6 +96,7 @@ footer{border-top:1px solid rgba(212,175,55,.12);padding:26px 0;color:var(--mute
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,15,.55) 0%,rgba(13,13,15,.35) 40%,rgba(13,13,15,.92) 100%)}
 .hero > .wrap{position:relative;z-index:1}
 .hero .scroll-hint{z-index:1}
+.monogram img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .step-photo,.card-photo,.place-photo{width:100%;object-fit:cover;border-radius:12px;display:block}
 .step-photo{height:190px;margin-bottom:18px}
 .card-photo{height:150px;margin-bottom:14px}
@@ -216,7 +217,7 @@ footer{border-top:1px solid rgba(212,175,55,.12);padding:26px 0;color:var(--mute
 <section id="founder"><div class="wrap">
  <div class="kicker rv">Основатель</div>
  <div class="founder rv">
-  <div class="monogram">А</div>
+  <div class="monogram monogram-photo"><img data-img="founder" alt="Анна Борщёва — основатель клуба «Второе дыхание»"></div>
   <div style="flex:1;min-width:280px">
    <h2 style="font-size:30px">Анна Борщёва</h2>
    <p class="lead" style="margin-top:6px">«Второе дыхание» — проект, в котором я собираю вокруг себя взрослых людей и помогаю им поверить в себя»</p>
@@ -254,6 +255,7 @@ footer{border-top:1px solid rgba(212,175,55,.12);padding:26px 0;color:var(--mute
 <script src="img_cafe.js"></script>
 <script src="img_loft.js"></script>
 <script src="img_chapa.js"></script>
+<script src="img_founder.js"></script>
 
 <script>
 // tabs
