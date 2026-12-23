@@ -90,6 +90,21 @@ nav .cta{border:1px solid var(--gold);padding:8px 18px;border-radius:24px;color:
 .founder li::before{content:"—";position:absolute;left:0;color:var(--gold)}
 .final{text-align:center;background:radial-gradient(800px 420px at 50% 0%,rgba(212,175,55,.14),transparent 65%),var(--bg)}
 footer{border-top:1px solid rgba(212,175,55,.12);padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
+/* --- photo styles --- */
+.hero-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,15,.55) 0%,rgba(13,13,15,.35) 40%,rgba(13,13,15,.92) 100%)}
+.hero > .wrap{position:relative;z-index:1}
+.hero .scroll-hint{z-index:1}
+.step-photo,.card-photo,.place-photo{width:100%;object-fit:cover;border-radius:12px;display:block}
+.step-photo{height:190px;margin-bottom:18px}
+.card-photo{height:150px;margin-bottom:14px}
+.place-photo{height:110px;margin-bottom:12px}
+.card.photo-card{padding:18px 18px 22px}
+.place{flex-direction:column;gap:0}
+.place .place-row{display:flex;gap:14px;align-items:flex-start}
+.place .pin{width:40px;height:40px;font-size:18px}
+@media(max-width:640px){.step-photo{height:150px}.card-photo{height:130px}.place-photo{height:90px}}
 @media(max-width:640px){section{padding:52px 0}}
 </style>
 </head>
@@ -102,6 +117,7 @@ footer{border-top:1px solid rgba(212,175,55,.12);padding:26px 0;color:var(--mute
   </div>
 </nav></div></header>
 <section class="hero">
+ <div class="hero-bg"><img data-img="hero" alt="Творческая мастерская клуба «Агниани»"></div>
  <div class="wrap">
   <div class="brand">АГНИАНИ</div>
   <div class="brand-sub">Второе дыхание</div>
@@ -126,18 +142,21 @@ footer{border-top:1px solid rgba(212,175,55,.12);padding:26px 0;color:var(--mute
  </div>
  <div class="step-body act" id="step-1">
   <div class="wk">Недели 1–4</div>
+  <img class="step-photo" data-img="study" alt="Учёба в клубе — онлайн и живые мастерские">
   <h3>Учёба короткими темами</h3>
   <p>Онлайн-занятия и живые мастерские. Знакомство, сборка команд. Без «курса по компьютеру» — по-человечески.</p>
   <div class="step-meta"><span>Нейросети в жизни</span><span>О себе по-человечески</span><span>Деньги и расчёты</span><span>Продавать, не страшно</span></div>
  </div>
  <div class="step-body" id="step-2">
   <div class="wk">Недели 5–10</div>
+  <img class="step-photo" data-img="craft" alt="Создание своего продукта">
   <h3>Своя вещь за один сезон</h3>
   <p>Каждая женщина или команда делает свою вещь. ИИ-наставник помогает: тексты, картинки, упаковка, расчёт цены. Разборы раз в неделю, первые пробные продажи.</p>
   <div class="step-meta"><span>Маленький бренд</span><span>Курс</span><span>Поделки на продажу</span><span>Услуга</span></div>
  </div>
  <div class="step-body" id="step-3">
   <div class="wk">Недели 11–12</div>
+  <img class="step-photo" data-img="fair" alt="День показа — ярмарка выпускниц">
   <h3>День показа</h3>
   <p>Ярмарка, первые покупатели, витрина в интернете. Приглашаем прессу и блогеров — бесплатный сюжет о клубе.</p>
   <div class="step-meta"><span>Ярмарка</span><span>Первые продажи</span><span>Пресса и блогеры</span></div>
@@ -148,10 +167,10 @@ footer{border-top:1px solid rgba(212,175,55,.12);padding:26px 0;color:var(--mute
  <div class="kicker rv">Форматы и цены</div>
  <h2 class="rv" style="font-size:34px">С чего начать — с одного вечера</h2>
  <div class="grid rv">
-  <div class="card"><div class="ic">🕯️</div><h3>Вечер историй</h3><p>Тёплый разговор за чашкой. Идеальная проба: прийти одной не страшно.</p><div class="price">800 ₽</div></div>
-  <div class="card"><div class="ic">🍷</div><h3>Ужин с участницами</h3><p>Уютный вечер в лофте или кофейне по обмену. Знакомство в тёплой компании.</p><div class="price">2 000–2 500 ₽</div></div>
-  <div class="card"><div class="ic">🧩</div><h3>Игра и мастер-класс</h3><p>Квиз, творческие встречи — яркие вечера без больших денег.</p><div class="price">от 500 ₽</div></div>
-  <div class="card" style="border-color:var(--gold)"><div class="ic">🌾</div><h3>Билет в клуб</h3><p>Месяц клуба: встречи 2–3 раза в неделю. Через 3 месяца — своя вещь и подруги.</p><div class="price">6 000 ₽ в месяц</div></div>
+  <div class="card photo-card"><img class="card-photo" data-img="evening" alt="Вечер историй за чашкой чая"><h3>Вечер историй</h3><p>Тёплый разговор за чашкой. Идеальная проба: прийти одной не страшно.</p><div class="price">800 ₽</div></div>
+  <div class="card photo-card"><img class="card-photo" data-img="dinner" alt="Ужин в лофте"><h3>Ужин с участницами</h3><p>Уютный вечер в лофте или кофейне по обмену. Знакомство в тёплой компании.</p><div class="price">2 000–2 500 ₽</div></div>
+  <div class="card photo-card"><img class="card-photo" data-img="game" alt="Игра и квиз"><h3>Игра и мастер-класс</h3><p>Квиз, творческие встречи — яркие вечера без больших денег.</p><div class="price">от 500 ₽</div></div>
+  <div class="card photo-card" style="border-color:var(--gold)"><img class="card-photo" data-img="club" alt="Встреча клуба"><h3>Билет в клуб</h3><p>Месяц клуба: встречи 2–3 раза в неделю. Через 3 месяца — своя вещь и подруги.</p><div class="price">6 000 ₽ в месяц</div></div>
  </div>
  <div class="stats rv">
   <div class="stat"><b>20</b><span>мест в первом потоке</span></div>
@@ -187,10 +206,10 @@ footer{border-top:1px solid rgba(212,175,55,.12);padding:26px 0;color:var(--mute
  <div class="kicker rv">Где проходят встречи</div>
  <h2 class="rv" style="font-size:34px">Всё — рядом с домом</h2>
  <div class="grid rv" style="margin-top:26px">
-  <div class="place"><div class="pin">🏛️</div><div><b>Центр «Мой бизнес»</b><p>пр. Комарова, 21, корп. 1 — зал на 80 мест, переговорные. Занятия и день показа. Около 1 000 ₽ в месяц, по квотам — бесплатно.</p></div></div>
-  <div class="place"><div class="pin">☕</div><div><b>Кофейни по обмену</b><p>Мы приносим гостей — кофейня даёт зал и анонс. Небольшие встречи и вечера историй.</p></div></div>
-  <div class="place"><div class="pin">✨</div><div><b>Лофты (hot Garage, «Вата»)</b><p>Уютные залы на 20–25 человек, можно со своей едой. Ужины и вечера историй.</p></div></div>
-  <div class="place"><div class="pin">💼</div><div><b>Центр поддержки бизнеса</b><p>ул. Чапаева, 111 — рабочий стол команды, бесплатные семинары.</p></div></div>
+  <div class="place"><img class="place-photo" data-img="moy" alt="Центр «Мой бизнес», Омск"><div class="place-row"><div class="pin">🏛️</div><div><b>Центр «Мой бизнес»</b><p>пр. Комарова, 21, корп. 1 — зал на 80 мест, переговорные. Занятия и день показа. Около 1 000 ₽ в месяц, по квотам — бесплатно.</p></div></div></div>
+  <div class="place"><img class="place-photo" data-img="cafe" alt="Кофейня — вечер историй"><div class="place-row"><div class="pin">☕</div><div><b>Кофейни по обмену</b><p>Мы приносим гостей — кофейня даёт зал и анонс. Небольшие встречи и вечера историй.</p></div></div></div>
+  <div class="place"><img class="place-photo" data-img="loft" alt="Лофт — уютный зал"><div class="place-row"><div class="pin">✨</div><div><b>Лофты (hot Garage, «Вата»)</b><p>Уютные залы на 20–25 человек, можно со своей едой. Ужины и вечера историй.</p></div></div></div>
+  <div class="place"><img class="place-photo" data-img="chapa" alt="Центр поддержки бизнеса на Чапаева"><div class="place-row"><div class="pin">💼</div><div><b>Центр поддержки бизнеса</b><p>ул. Чапаева, 111 — рабочий стол команды, бесплатные семинары.</p></div></div></div>
  </div>
 </div></section>
 
@@ -222,6 +241,19 @@ footer{border-top:1px solid rgba(212,175,55,.12);padding:26px 0;color:var(--mute
 </div></section>
 
 <footer>АГНИАНИ · «Второе дыхание» · клуб-школа для женщин 40+ в Омске · 2026</footer>
+
+<script src="img_hero.js"></script>
+<script src="img_study.js"></script>
+<script src="img_craft.js"></script>
+<script src="img_fair.js"></script>
+<script src="img_evening.js"></script>
+<script src="img_dinner.js"></script>
+<script src="img_game.js"></script>
+<script src="img_club.js"></script>
+<script src="img_moy.js"></script>
+<script src="img_cafe.js"></script>
+<script src="img_loft.js"></script>
+<script src="img_chapa.js"></script>
 
 <script>
 // tabs
@@ -264,6 +296,16 @@ function showRes(){
 }
 document.getElementById('q-again').onclick=()=>{qi=0;score=0;document.getElementById('q-run').style.display='block';document.getElementById('q-res').style.display='none';showQ();};
 showQ();
+</script>
+<script>
+function applyImgs(){
+ document.querySelectorAll('img[data-img]').forEach(img=>{
+  const k=img.dataset.img;
+  if(window.IMG&&window.IMG[k]){img.src=window.IMG[k];img.classList.add('loaded');}
+  else{img.style.background='linear-gradient(135deg,#1c1c22,#26262e)';img.style.minHeight='100px';}
+ });
+}
+window.addEventListener('DOMContentLoaded',applyImgs);
 </script>
 </body>
 </html>
